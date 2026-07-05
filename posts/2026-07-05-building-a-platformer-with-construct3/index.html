@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en-us">
+    <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7PXFFZ0JVM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-7PXFFZ0JVM');
+    </script>
+    <script defer src="/js/custom-cusdis.js"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Leonardo Sameshima Taba">
+    
+    <meta name="description" content="When I decided to make a game with my nephew a couple of years ago, my first decision was choosing what engine to use. I knew I wanted something simple and easy that would allow for rapid iteration - a kid&rsquo;s attention span isn&rsquo;t exaxtly the longest, so I had to be able to implement things quickly. Also, the engine only needed to support 2D games, which was our target.">
+    
+
+    
+    <link rel="preload stylesheet" as="style" href="https://leotaba.blog/main.min.css">
+    <link rel="icon" href="https://leotaba.blog/favicon.ico">
+    <link rel="canonical" href="https://leotaba.blog/posts/2026-07-05-building-a-platformer-with-construct3/">
+    
+
+    <title>Building a plaftormer with Construct 3 - Leo&#39;s blog</title>
+</head>
+
+    <body>
+        <header>
+  <nav>
+      <div>
+          <a href="https://leotaba.blog/">Leo&#39;s blog</a>
+      </div>
+      <a href="/about/">About</a>
+      <a href="/game-list/">Game list</a>
+      <a href="/post-list/">Posts archive</a>
+  </nav>
+</header>
+
+        
+
+
+<main>
+
+    <header>
+        <h1 >Building a plaftormer with Construct 3</h1>
+        
+        
+        <time datetime="2026-07-05 19:35">
+            Jul 5, 2026
+        </time>
+        
+        
+    </header>
+
+<p>
+
+    
+    
+
+
+<figure>
+    <a href="/images/2026-07-05-building-a-platformer-with-construct31.jpeg">
+        <img src="/images/2026-07-05-building-a-platformer-with-construct31-resized.jpeg" alt="Construct 3 logo">
+    </a>
+    <figcaption>Construct 3 logo</figcaption>
+</figure>
+
+</p>
+<p>When I decided to <a href="/posts/2026-05-15-cubics-adventure-released/">make a game with my nephew</a> a couple of years ago, my first decision was choosing what engine to use. I knew I wanted something simple and easy that would allow for rapid iteration - a kid&rsquo;s attention span isn&rsquo;t exaxtly the longest, so I had to be able to implement things quickly. Also, the engine only needed to support 2D games, which was our target.</p>
+<p>I knew about <em>Unity</em> and <em>Godot</em>, but they were more complex and would take longer to get started with. I really liked <a href="https://www.lexaloffle.com/pico-8.php">PICO-8 ⤴</a> (for which I made <a href="https://www.lexaloffle.com/bbs/?tid=37991">Cat Catcher 0</a>), but that was too limited to realize my nephew&rsquo;s vision. I thought <em>GameMaker</em> would be a good choice, but I tried <a href="https://www.construct.net/">Construct 3 ⤴</a> and was fascinated by its ease of development. It runs entirely in your browser, from development to running the game, which was also very convenient. I decided to give it a try and paid the annual subscription fee on May 1st, 2024.</p>
+<h2 id="from-idea-to-game-in-record-time">From idea to game in record time</h2>
+<p>I immediately started tinkering and experimenting with the engine. I loved how easy it was to import graphics, animations, music, and all sorts of assets into projects. Just import a file into the project and drag and drop it into your game - done. In a matter of a few days, I had a prototype with controls, animation, an enemy and a rudimentary background. Cool!</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/QsmJ5h-fmR8?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<p>Unfortunately that&rsquo;s the only development video I recorded, and it was at a very early stage.</p>
+<p>It&rsquo;s amazing how quickly you can implement an idea. There are a lot of predefined behaviors for objects, like &ldquo;platform&rdquo;, &ldquo;bullet&rdquo; and &ldquo;8-way direction&rdquo;, each with predefined settings that make it a breeze to add something and tweak it to your needs. Making a platformer prototype is as simple as adding some tiles, giving them a &ldquo;solid&rdquo; behavior, and attaching the &ldquo;platform&rdquo; behavior to your player character. They will have movement, jump, gravity, acceleration and deceleration, all implemented out-of-the-box.</p>
+<p>The integrated IDE is well-crafted and creating level layouts is very intuitive if you have already worked with graphic software like Photoshop. You have layers, z-ordering, transparency, visual effects, offsets, etc.</p>
+<p>
+
+    
+    
+
+
+<figure>
+    <a href="/images/2026-07-05-building-a-platformer-with-construct32.jpeg">
+        <img src="/images/2026-07-05-building-a-platformer-with-construct32-resized.jpeg" alt="Construct 3 IDE screenshot 1">
+    </a>
+    <figcaption>IDE view of the beginning of stage 1</figcaption>
+</figure>
+
+</p>
+<h2 id="but-annoyances-also-came-quickly">But annoyances also came quickly</h2>
+<p>Development was very quick at first, but soon enough I started encountering little annoyances and problems - the annoyances and idiosyncrasies of the engine. The first and most important thing I should mention is that Construct primarily uses a graphical, event-based programming style. I guess it&rsquo;s kinda like <a href="https://scratch.mit.edu/">Scratch</a> but aimed at adults.</p>
+<p>I develop software for a living, and I&rsquo;m so much more used to <em>writing</em> code than <em>clicking and dragging boxes around</em>. It was fine at first, when there was only one enemy and not much game logic, but as things grew in complexity, so did the event sheets. Things started to get unwieldy. Spaghetti code is bad, but imagine events inside events inside events, with conditions inside conditions, and things get out of hand very easily. Of course, like in traditional software development, there are ways to modularize and make &ldquo;code&rdquo; cleaner, but I find it more complicated when I have to drag and drop stuff around instead of putting code exactly where I want it.</p>
+<p>
+
+    
+    
+
+
+<figure>
+    <a href="/images/2026-07-05-building-a-platformer-with-construct33.jpeg">
+        <img src="/images/2026-07-05-building-a-platformer-with-construct33-resized.jpeg" alt="Construct 3 IDE screenshot 2">
+    </a>
+    <figcaption>These event sheets are kind of messy</figcaption>
+</figure>
+
+</p>
+<p>Another thing I found really confusing was <em>object picking</em>. In a traditional engine, if you needed to select a specific object in the game, you&rsquo;d have something like &ldquo;Get me instance X of this object&rdquo;. In Construct, you have conditions, e.g. an enemy instance is touching the player instance. When that condition is met, the instance that&rsquo;s &ldquo;picked&rdquo; is the one that triggered the condition. In all the following events inside that condition, that&rsquo;s the instance that will be selected. It works well for simpler cases, e.g. a bullet hits an enemy, player collides with item, but what if you want to check when two instances of the same class are interacting? Or what if you need to do something with all the instances of a class? What if you need to loop over something? This is all doable, of course, but it&rsquo;s not as straightforward as having two <code>instance1</code> and <code>instance2</code> variables.</p>
+<p>This segues into another point: sometimes it&rsquo;s hard to understand how the events are executed. The docs say everything runs from top to bottom, but some events break that flow (e.g. the &ldquo;wait&rdquo; command). You have loops, but they also make execution more complex. Also, you have functions, but due to the object picking shenanigans mentioned before, I found it so confusing to understand how parameters are passed and values returned. Also, data structures, even simple ones like arrays, are very clunky to use. Anything more complex than arrays would essentially need JavaScript coding, which is an option, but I feel it kind of defeats the purpose of the engine. If I have to write some JavaScript code, I might as well be working on a code-centric engine.</p>
+<p>
+
+    
+    
+
+
+<figure>
+    <a href="/images/2026-07-05-building-a-platformer-with-construct34.jpeg">
+        <img src="/images/2026-07-05-building-a-platformer-with-construct34-resized.jpeg" alt="Construct 3 IDE screenshot 3">
+    </a>
+    <figcaption>I&#39;m not a fan of the visual programming style</figcaption>
+</figure>
+
+</p>
+<p>Last but not least is that Construct is closed source and has a paid subscription model, which I think is a con when you have other engines like <em>Unity</em> and <em>GameMaker</em>, which are free for small game developers, or <em>Godot</em>, which is completely open-source.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Construct 3 has many great qualities: it&rsquo;s easy to learn and use, it&rsquo;s browser-based and you can work from any computer, the UI is simple and well designed. It&rsquo;s a capable engine in the right hands. Some examples of great games developed in it are <a href="https://store.steampowered.com/app/393520/Iconoclasts/">Iconoclasts ⤴</a> and <a href="https://store.steampowered.com/app/1320140/Small_Saga/">Small Saga ⤴</a>, both of which I enjoyed and are very well made.</p>
+<p>However, in the end, the engine&rsquo;s idiosyncrasies started to annoy me more than the ease of development helped me. I guess I prefer more traditional engines, or at least one where I can interact with code and its innards more directly. I&rsquo;m thinking of trying GameMaker next.</p>
+<h2 id="links">Links</h2>
+<ul>
+<li>Game engines
+<ul>
+<li><a href="https://www.construct.net/en">Construct 3 ⤴</a></li>
+<li><a href="https://www.lexaloffle.com/pico-8.php">PICO-8 ⤴</a></li>
+<li><a href="https://gamemaker.io/">GameMaker ⤴</a></li>
+<li><a href="https://unity.com/">Unity ⤴</a></li>
+<li><a href="https://godotengine.org/">Godot ⤴</a></li>
+</ul>
+</li>
+<li>Some games made in Construct
+<ul>
+<li><a href="https://store.steampowered.com/app/393520/Iconoclasts/">Iconoclasts ⤴</a></li>
+<li><a href="https://store.steampowered.com/app/1299360/Mighty_Goose/">Mighty Goose ⤴</a></li>
+<li><a href="https://store.steampowered.com/app/1320140/Small_Saga/">Small Saga ⤴</a></li>
+<li><a href="https://store.steampowered.com/app/1568400/Sheepy_A_Short_Adventure/">Sheepy: A Short Adventure ⤴</a></li>
+</ul>
+</li>
+</ul>
+<p><em>Post revised with ChatGPT</em></p>
+
+
+    
+    
+    <section class="tags">
+         
+        <a href="https://leotaba.blog/tags/software-development/">software development</a>
+         
+        <a href="https://leotaba.blog/tags/game-development/">game development</a>
+        
+    </section>
+    
+
+    
+    
+    
+    
+    <nav class="post-navigation">
+        
+        
+        <a class="previous" href="https://leotaba.blog/posts/2026-06-27-unbeatable/">
+            <span>Have you played...? Unbeatable</span>
+            <span>→</span>
+        </a>
+    
+    </nav>
+    
+    
+
+
+
+<h2 id="comments">Comments</h2>
+    <div
+        id="cusdis_thread"
+        data-host="https://cusdis.com"
+        data-app-id="3a9ce9a3-b4f1-4820-b7b6-d70856de21bf"
+        data-page-id="b21ab43112463461e3b258d5b443c78a"
+        data-page-url="https://leotaba.blog/posts/2026-07-05-building-a-platformer-with-construct3/"
+        data-page-title="Building a plaftormer with Construct 3">
+    </div>
+    
+    
+</main>
+
+
+        <footer>
+    <a href="https://gohugo.io/" rel="noopener" target="_blank">Powered by Hugo</a>
+</footer>
+
+    </body>
+</html>

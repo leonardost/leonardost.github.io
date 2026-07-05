@@ -6,8 +6,15 @@
     <description>Recent content in Posts on Leo&#39;s blog</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Sat, 27 Jun 2026 23:50:00 -0300</lastBuildDate>
+    <lastBuildDate>Sun, 05 Jul 2026 19:35:00 -0300</lastBuildDate>
     <atom:link href="https://leotaba.blog/posts/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Building a plaftormer with Construct 3</title>
+      <link>https://leotaba.blog/posts/2026-07-05-building-a-platformer-with-construct3/</link>
+      <pubDate>Sun, 05 Jul 2026 19:35:00 -0300</pubDate>
+      <guid>https://leotaba.blog/posts/2026-07-05-building-a-platformer-with-construct3/</guid>
+      <description>When I decided to make a game with my nephew a couple of years ago, my first decision was choosing what engine to use. I knew I wanted something simple and easy that would allow for rapid iteration - a kid&amp;rsquo;s attention span isn&amp;rsquo;t exaxtly the longest, so I had to be able to implement things quickly. Also, the engine only needed to support 2D games, which was our target.</description>
+    </item>
     <item>
       <title>Have you played...? Unbeatable</title>
       <link>https://leotaba.blog/posts/2026-06-27-unbeatable/</link>
